@@ -163,7 +163,7 @@ body.planning .plan-note{display:block}
 .banner .wall-sign{position:absolute;left:4.5%;top:13%;z-index:3;pointer-events:none;background:rgba(16,20,24,.82);border:1px solid rgba(255,255,255,.28);border-radius:4px;padding:5px 10px;transform:perspective(300px) rotateY(34deg);transform-origin:left center;min-width:86px;text-align:center}
 .banner .wall-sign span{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;color:#cfe0ee;white-space:nowrap}
 .banner .wall-sign .sign-b{position:absolute;inset:5px 10px;color:#ffd9a0}
-.banner .fan-tint{position:absolute;right:0;top:40%;width:15%;height:24%;z-index:2;pointer-events:none;background:rgba(214,32,44,.88);mix-blend-mode:multiply;clip-path:polygon(38% 6%,100% 0,100% 100%,30% 96%,8% 55%);opacity:0}
+.banner .fan-tint{position:absolute;right:0;top:43%;width:12.5%;height:21%;z-index:2;pointer-events:none;background:rgba(214,32,44,.8);mix-blend-mode:multiply;clip-path:polygon(58% 2%,100% 0,100% 100%,52% 100%,66% 42%,50% 18%);opacity:0}
 .banner-entry{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:26px 14px 11px;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));min-height:56px}
 .banner-entry .be-t{font-size:15px;font-weight:800}
 .banner-entry .be-s{display:block;font-size:12px;color:rgba(255,255,255,.82);font-weight:400;margin-top:1px}
@@ -541,7 +541,7 @@ function setFace(p,animate){
   if(warm)warm.style.opacity=String(faceP);
   if(sa)sa.style.opacity=String(1-faceP);
   if(sb)sb.style.opacity=String(faceP);
-  if(ft)ft.style.opacity=String(faceP*0.92);
+  if(ft)ft.style.opacity=String(faceP*0.85);
 }
 function switchProject(i){
   i=Math.max(0,Math.min(PROJECTS.length-1,i));
