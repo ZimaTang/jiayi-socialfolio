@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>汤家义 · 个人作品集</title>
 <meta name="description" content="汤家义的社交作品集：创意策划、真实商业实践、草稿箱、工作复盘与真实自媒体账号。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2442'/%3E%3Crect x='28' y='16' width='8' height='32' rx='4' fill='%23fff'/%3E%3Crect x='16' y='28' width='32' height='8' rx='4' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{
   --red:#ff2442; --ink:#141414; --grey:#828282; --line:#ececec; --bg:#fff;
@@ -340,7 +341,7 @@ var NOTES={
     note:["坦克从泥水里冲出来，画面已经够响了。标题就留一句北理同学看到这幕时可能会说的话。"]},
  B:{acct:"北理汤某某",title:"北理这几位非要亲自来给你送考",views:"1,636",likes:"110",img:"goose.webp",alt:"两格漫画：学生问北湖的鹅「北理好上岸吗」，鹅答「还行，我一天上八回」",
     note:["“学长，北理好上岸吗？”","“还行，我一天上八回。”","这次，漫画里的“学长”是北湖的鹅。"]},
- /* 三篇文字笔记：封面为作品集整理展示文字（非本人笔记原文）；创作手记与封面重复，已删除，
+ /* 三篇文字笔记：封面为作品集整理版文字（非本人笔记原文）；创作手记与封面重复，已删除，
     无额外内容时不展示手记模块，待本人提供真实笔记全文与创作背景后再补。 */
  C:{acct:"汤某某",title:"光棍节起源于北理？？？！！！",views:"91,935",likes:"653",cover:"c",coverText:"每年都过的光棍节，怎么会和自己的学校扯上关系？"},
  D:{acct:"北理汤某某",title:"北理432保姆级经验贴（含避雷）",views:"6,568",likes:"263",cover:"d",coverText:"把自己备考时走过的路和踩过的坑放在一起，留给下一届。"},
@@ -650,7 +651,7 @@ Object.keys(NOTES).forEach(function(k){
     var h="<h2>"+esc(n.title)+'</h2><div class="status">'+esc(n.acct)+"</div>";
     if(n.img)h+=fig(n.img,n.alt,"");
     else h+='<div class="cover-text '+n.cover+'" style="margin-bottom:8px">'+esc(n.coverText||n.title)+"</div>"
-      +'<div class="data-row">文字封面为作品集整理展示文字</div>';
+      +'<div class="data-row">作品集整理版</div>';
     if(k==="FG"){
       h+='<div class="data-row">北理汤某某《2026年12月11日，值得北理人纪念的一天》　12,318 浏览 · ♡ 177</div>'
         +'<div class="data-row">汤某某《都快2027年了，北理吃饭终于不用带卡了》　4,998 浏览 · ♡ 72</div>';
