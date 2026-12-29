@@ -13,7 +13,7 @@
   color-scheme:light;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:#f4f4f4;color:var(--ink);font-size:15px;line-height:1.55}
 button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;text-align:left}
 img{display:block;max-width:100%}
@@ -22,12 +22,8 @@ img{display:block;max-width:100%}
 .page{display:none;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .page.on{display:block}
 .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);height:48px;display:flex;align-items:center;gap:30px;padding:0 16px}
-.topbar .t{font-size:16px;color:var(--grey);padding:6px 2px;position:relative;min-height:44px}
-.topbar .t.on{color:var(--ink);font-weight:700}
-.topbar .t.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:2px;width:28px;height:3px;border-radius:2px;background:var(--red)}
 .topbar .ttl{font-size:20px;font-weight:800}
 .topbar .spacer{flex:1}
-.topbar .owner{font-size:11.5px;color:var(--grey)}
 .feed{display:flex;gap:10px;padding:0 12px}
 .feed .col{flex:1;display:flex;flex-direction:column;gap:18px;min-width:0}
 .card{text-align:left;width:100%}
@@ -47,10 +43,6 @@ img{display:block;max-width:100%}
 .banner .ov{position:absolute;inset:0;pointer-events:none;z-index:2}
 .banner .ov-cold{background:linear-gradient(180deg,rgba(60,100,140,.30),rgba(16,34,60,.36));mix-blend-mode:multiply}
 .banner .ov-warm{background:radial-gradient(ellipse 60% 48% at 52% 28%,rgba(255,196,110,.55),rgba(255,150,60,.16) 55%,transparent 78%);mix-blend-mode:screen;opacity:0}
-.banner-lily{background:#2e0a63;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:22px 20px}
-.banner-lily .bl-k{font-size:12.5px;letter-spacing:.06em;color:#d9c8ff;margin-bottom:8px}
-.banner-lily .bl-t{font-size:clamp(28px,8.5vw,54px);font-weight:800;line-height:1.22}
-.banner-lily .bl-s{font-size:14px;line-height:1.65;color:#e6dcff;margin-top:12px;max-width:34em}
 .proj-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px 0}
 .proj-head .kicker{font-size:13px;color:var(--grey);margin-bottom:2px}
 .proj-head h1{font-size:26px;line-height:1.25;font-weight:800}
@@ -65,11 +57,6 @@ img{display:block;max-width:100%}
 .dots button{width:28px;height:40px;display:grid;place-items:center}
 .dots i{width:7px;height:7px;border-radius:50%;background:#d5d5d5;display:block}
 .dots button.on i{background:var(--red)}
-.plan-note{display:none;margin:10px 12px 0;padding:14px 16px;background:#faf7f2;border-radius:10px;font-size:14.5px;line-height:1.75}
-.plan-note .lab{font-size:12px;color:#a07a4e;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
-.plan-note p{margin-bottom:8px}
-.plan-note p:last-child{margin-bottom:0}
-body.planning .plan-note{display:block}
 .feed-lab{display:flex;align-items:baseline;justify-content:space-between;padding:12px 16px 10px}
 .feed-lab .fl-t{font-size:15px;font-weight:800}
 .feed-lab .fl-s{font-size:11.5px;color:var(--grey)}
@@ -151,8 +138,6 @@ body.planning .plan-note{display:block}
 .detail .dbar .dt-wrap{flex:1;min-width:0;text-align:center}
 .detail .dbar .dt{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .detail .dbar .dsub{font-size:11px;color:var(--grey);line-height:1.3}
-.detail .more{width:44px;height:44px;font-size:16px;color:var(--grey);display:none;place-items:center;flex:none}
-.detail .more.on{display:grid}
 .detail .body{padding:6px 16px 0}
 .detail .body.flush{padding-left:0;padding-right:0}
 .detail .body.flush > *:not(.full){margin-left:16px;margin-right:16px}
@@ -210,10 +195,6 @@ body.planning .plan-note{display:block}
 .comment .ct{font-size:14.5px;line-height:1.65;margin-top:1px}
 .comment .reply-line{font-size:13.5px;color:var(--grey);line-height:1.6;margin-top:3px}
 /* 中公决策 */
-.decision{display:flex;flex-direction:column;gap:12px;margin:14px 0 6px}
-.decision button{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f5f5f5;border-radius:10px;padding:0 16px;min-height:52px;font-size:15px;width:100%}
-.decision button.sel{background:#fff0f3;color:var(--red);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--red)}
-.decision .mine{font-size:12px;color:var(--red);flex:none}
 .step-list .st-row{padding:13px 0 2px}
 .step-list .st-t{font-size:16px;font-weight:800}
 .step-list .st-c{font-size:14px;color:var(--grey);line-height:1.65;margin-top:3px}
@@ -231,7 +212,6 @@ body.planning .plan-note{display:block}
 .qq-card .qq-rule{font-size:17px;font-weight:700;line-height:1.6}
 .qq-card .qq-src{font-size:11.5px;color:#b5b5b5;margin-top:24px}
 .qq-say{font-size:20px;font-weight:800;line-height:1.55;margin:24px 0 18px}
-.qq-enter{display:block;width:100%;background:var(--ink);color:#fff;border-radius:999px;min-height:52px;font-size:15px;font-weight:700;text-align:center}
 .long-shot img{border-radius:0}
 .long-shot img + img{margin-top:0}
 .qq-post{margin-top:22px}
@@ -297,17 +277,11 @@ body.planning .plan-note{display:block}
 .trend-row .arrow{font-size:17px;font-weight:800;width:20px;text-align:center}
 .ppt-rows .pr{font-size:15px;font-weight:700;padding:13px 0;border-bottom:1px solid var(--line)}
 .ppt-rows .pr:last-child{border-bottom:0}
-.info-rows{display:flex;flex-direction:column;gap:10px}
-.info-rows .ir{background:#fff;border-radius:12px;padding:18px 16px;font-size:16px;display:flex;justify-content:space-between;align-items:center;width:100%}
-.info-rows .ir .chev{color:var(--grey)}
-.info-expand{background:#fff;border-radius:12px;padding:6px 16px 12px;margin-top:-4px}
-.info-expand .bubble-row{margin-top:12px}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media (min-width:900px){
   :root{--col:960px}
   .banner{aspect-ratio:936/420}
   .banner img{object-position:50% 34%}
-  .banner-lily{padding:40px 48px}
   .proj-head h1{font-size:34px}
   .feed{gap:16px;padding:0 16px}
   .feed .col{gap:26px}
@@ -324,7 +298,6 @@ body.planning .plan-note{display:block}
   #msg-pane .pane-head{position:sticky;top:0;background:rgba(247,247,248,.96);backdrop-filter:blur(8px);padding:16px 20px 10px;text-align:center;z-index:2}
   #msg-pane .pane-head .pt{font-size:17px;font-weight:800}
   #msg-pane .pane-head .ps{font-size:12px;color:var(--grey);margin-top:2px}
-  #msg-pane .pane-head .more-btn{position:absolute;right:12px;top:12px;width:44px;height:44px;color:var(--grey);font-size:18px;display:grid;place-items:center}
   #msg-pane .chat-body{max-width:720px;margin:0 auto;padding:16px 24px 30px}
   .detail .sheet{max-width:680px}
   .detail .body{padding:6px 28px 0}
@@ -335,23 +308,107 @@ body.planning .plan-note{display:block}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+/* 快速入口与项目索引 */
+.quick{gap:16px;border-bottom:1px solid var(--line);z-index:25}
+.quick button{min-height:44px;font-size:14px;font-weight:600;white-space:nowrap}
+.quick .brand{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.quick button:last-child,.jump{color:#d71a39}
+.quick button:hover,.link-row:hover{color:#d71a39}
+.banner{user-select:none;display:block;width:100%}
+.banner img{pointer-events:none}
+.hint{position:absolute;z-index:3;bottom:12px;right:12px;font-size:12px;color:white;background:#10151c99;border-radius:20px;padding:5px 11px}
+.proj-head .go,.actions button{background:var(--red);color:#fff;border-radius:24px;padding:10px 16px;font-weight:700;text-align:center;font-size:14px;min-height:42px}
+.proj-head .go{margin-top:2px}
+.proj-head .sub,.proj-head .pstatus,.feed-lab .fl-s,.proj-card .src,.detail .status,.src-note,.qq-src,.acct-intro .src-note{color:#666}
+.feed-lab{margin:14px 14px 0;padding:14px 0 10px;border-top:1px solid var(--line)}
+.feed-lab .fl-t{font-size:16px}
+.detail .dbar::after{content:"";width:44px;flex:none}
+.detail .sheet{overscroll-behavior:contain}
+.detail .body .sub-h,.directory h3{font-size:17px;margin:22px 0 10px;font-weight:800}
+.detail .link-row,.link-row{display:block;width:100%;border-top:1px solid var(--line);padding:13px 0;font-weight:600;font-size:15px}
+.link-row span{float:right;color:var(--grey)}
+.link-row small,.market-head small,.msg-col small{font-size:12px;color:#666;margin-left:10px;font-weight:400}
+.directory h3:first-child{margin-top:6px}
+.directory h3{color:#be1c39;font-size:13px;margin:16px 0 6px}
+.directory .link-row{padding:10px 0;min-height:44px}
+.directory .link-row small{display:inline-block}
+.film-wrap .play{font-size:14px;background:#0003;border-radius:8px}
+.film-cap{flex-wrap:wrap}
+.jump{min-height:42px;font-size:14px;font-weight:700}
+.proj-card{align-self:start}
+.proj-card .src,.outcome{display:block;margin:5px 2px;font-size:13px;line-height:1.55}
+.outcome{font-size:14px;margin-bottom:0}
+.proj-card .src b{color:#222}
+.overview{border-bottom:1px solid var(--line);padding:8px 0 6px;margin-bottom:18px}
+.overview .status{margin:0}
+.overview dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;line-height:1.65;margin:16px 0 4px}
+.overview dt{color:#666}
+.overview dd:last-child{font-weight:600}
+.if-head .status,.empty{color:#666;font-size:14px;margin-top:8px}
+.empty{margin-top:32px;padding:24px 0;border-top:1px solid var(--line)}
+#accounts{font-size:17px;padding:12px 20px 0}
+.msg-col .topbar{top:48px}
+.proj-card2,.results{background:white;border:1px solid var(--line);border-radius:12px}
+.proj-card2 .pc-b,.stage-chips button,.stage-div{color:#626262}
+.delivery{font-size:14px;font-weight:600;margin:8px 0 12px}
+.actions{display:flex;gap:10px}
+.actions button{padding:9px 14px;flex:1}
+.actions button+button{background:#f4f4f5;color:var(--ink)}
+.results{padding:16px;font-size:14px;margin:18px 0 6px}
+.results h3{font-size:16px;margin-bottom:8px}
+.results ul{padding-left:20px;margin-bottom:16px}
+.results li,.results p,.detail .results p{font-size:14px;line-height:1.7;margin:5px 0}
+.chat-body .stage-div{font-size:13px}
+.detail .sheet.chat .body{padding:0}
+@media (max-width:380px){
+  .quick{padding:0 12px;gap:12px}
+  .quick .brand{font-size:16px}
+  .proj-head h1{font-size:22px}
+  .proj-head .go{padding:9px 12px;font-size:13px}
+  .me-tabs .t{padding:8px 10px}
+  .me-head .resume-btn{position:static;margin-top:14px}
+  .trend-row svg{width:90px}
+  .attach .code{font-size:16px}
+}
+@media (min-width:900px){
+  .quick{height:56px;gap:26px}
+  .quick .brand{font-size:19px}
+  .quick button:not(.brand){font-size:15px}
+  .msg-col .topbar{top:56px}
+  .page[data-page="messages"]{padding-bottom:56px}
+  .msg-layout{min-height:calc(100dvh - 112px);grid-template-columns:360px minmax(0,1fr)}
+  #msg-pane{top:56px;max-height:calc(100dvh - 112px);overscroll-behavior:contain}
+  .proj-head .go{padding:11px 20px}
+}
+.car-dots{gap:0;padding:0}
+.car-dots button{display:grid;place-items:center;width:32px;height:36px}
+.qq-post img,.tanbar-pair figure img,.album figure img{aspect-ratio:auto;height:auto}
+.results .jump{display:block}
+.results .jump+h3{margin-top:12px}
+.results ul{margin-bottom:0}
+@media (max-width:350px){
+  .detail .dbar .dt{font-size:14px}
+  .proj-head{gap:6px}
+  .proj-head h1{font-size:20px}
+  .proj-head .sub{font-size:13px}
+}
 </style>
 </head>
 <body>
 <div class="app" id="app">
 
+<header class="topbar quick">
+  <button class="brand" data-nav="me">汤家义的作品集</button>
+  <span class="spacer"></span>
+  <button data-open="directory">项目目录</button>
+  <button data-open="resume">简历</button>
+</header>
 <section class="page on" data-page="home" aria-label="首页">
-  <div class="topbar" role="tablist" aria-label="首页视角">
-    <button class="t on" id="tab-discover" role="tab" aria-selected="true">发现</button>
-    <button class="t" id="tab-plan" role="tab" aria-selected="false">策划视角</button>
-    <span class="spacer"></span>
-    <span class="owner">汤家义的作品集</span>
-  </div>
   <div id="home-proj"></div>
 </section>
 
 <section class="page" data-page="market" aria-label="市集">
-  <div class="market-head"><h1>市集</h1></div>
+  <div class="market-head"><h1>市集 <small>商业实践</small></h1></div>
   <div class="proj-list" id="market-list"></div>
 </section>
 
@@ -362,7 +419,7 @@ body.planning .plan-note{display:block}
 <section class="page" data-page="messages" aria-label="消息">
   <div class="msg-layout">
     <div class="msg-col">
-      <div class="topbar"><span class="ttl">消息</span></div>
+      <div class="topbar"><span class="ttl">消息 <small>AI 与业务实践</small></span></div>
       <div class="msg-list" id="msg-list"></div>
     </div>
     <div id="msg-pane" aria-label="会话内容"></div>
@@ -387,6 +444,7 @@ body.planning .plan-note{display:block}
     <div class="tags"><span>用户洞察</span><span>创意与商业化</span><span>数据分析与AI应用</span></div>
   </div>
   <div class="me-sheet">
+    <h2 id="accounts">双账号内容运营</h2>
     <div class="me-tabs" role="tablist" aria-label="账号">
       <button class="t on" data-acct="featured" role="tab" aria-selected="true">精选</button>
       <button class="t" data-acct="beili" role="tab" aria-selected="false">北理汤某某</button>
@@ -416,7 +474,6 @@ body.planning .plan-note{display:block}
         <div class="dt" id="detail-title"></div>
         <div class="dsub" id="detail-sub" style="display:none"></div>
       </div>
-      <button class="more" id="detail-more" aria-label="会话资料">···</button>
     </div>
     <div class="body" id="detail-body"></div>
   </div>
@@ -436,23 +493,15 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ===== 首页项目 ===== */
 var PROJECTS=[
- {id:"star",title:"我的球星通道",sub:"请各位球星，从员工通道入场。",feedLab:"参与帖",feedSub:"模拟",
+ {id:"star",title:"#我的球星通道",go:"活动详情",goOpen:"star-activity",status:"个人策划 · 未发布",sub:"请各位球星，从员工通道入场。",feedLab:"活动动态",feedSub:"模拟帖 · 模拟评论",
   plan:["洞察：一个人下了夜班，还有人在球场上等他。对他来说，医院的员工通道，就是球员上场前走的那段路。最后，钟从 23:22 直接跳到 23:24，像记分牌上进了个两分球。",
         "策划逻辑：不换场景，只换身份。同一个人在同一条走廊里，灯光、衣服和墙上的牌子一起变——上班的路和上场的路，本来就是同一条。",
         "目标用户：下了班还去打球的人。护士、司机、工人、厨师，每个职业都有一条自己的员工通道。",
         "传播思路：请不同职业的球友拍下从下班到上场的那一分钟，带上自己的入场时间和 #我的球星通道。线下用一面双面折板墙承接，走两步，身份就换了。"],
   notes:[
    {id:"laomi",img:"note-truck.webp",alt:"货车副驾座位上的篮球，窗外是落日",title:"我的队友常年坐副驾",author:"老米",virtual:true},
-   {id:"storyboard",img:"note-hospital.webp",alt:"医院走廊，墙上红钟显示 23:24",title:"23:24｜等我呢。",author:"汤家义",virtual:true},
    {id:"prism",img:"note-prism.webp",alt:"双面折板墙提案示意",title:"这面墙，走两步就换了个身份",author:"汤家义",virtual:true},
    {id:"entrance",img:"note-entrance.webp",alt:"夜晚建筑外墙上亮着「球星通道」招牌示意",title:"拍下你入场的那一分钟",author:"汤家义",virtual:true}]},
- {id:"lily",kicker:"Lily 新人开工计划",title:"第一招",sub:"第一次独立招人，不必一个人摸索。",status:"参赛方案 · 已提交",go:"查看策划",goOpen:"lily-plan",feedLab:"方案物料",feedSub:"",
-  plan:["如果只有一次转发机会，我会把它放在主管交接岗位的那一刻。新人正好有一份真实需求，可以马上试一次。",
-        "早期方案《一部还没拍完的广告》里，舞台、灯光、导演椅都有了，但看完还有一个问题：谁会去用 Lily？后来我把故事放到了一个更具体的时刻——一个新人，刚刚接到第一个要自己负责的岗位。"],
-  notes:[
-   {id:"lily-n3",num:"01",img:"lily-example-card.webp",alt:"招聘示例局部：「先试试这句话」与可替换的岗位、目标示例句",title:"把岗位要求换成自己的",author:"汤家义"},
-   {id:"lily-n2",num:"02",img:"lily-article-body.webp",alt:"公众号文章原稿正文局部：第一次独立招人，你可能也遇到过小林的难题",title:"主管转给新人的那篇文章",author:"汤家义"},
-   {id:"lily-n1",num:"03",img:"lily-note1.webp",alt:"《第一招》短片关键帧：森林背景与片名",title:"第一次独立招人",author:"汤家义"}]}
 ];
 var projIdx=0, faceP=0; /* faceP: 0=23:22 员工通道, 1=23:24 球星通道；同人物同镜头连续变形 */
 function noteCard(n){
@@ -469,16 +518,13 @@ function feedHTML(cards){
 function renderHome(){
   var p=PROJECTS[projIdx], banner="";
   if(p.id==="star"){
-    banner='<div class="banner" id="banner" tabindex="0" role="button" aria-label="活动通道：横移让夜班走廊变成球星通道，点击进入活动详情">'
+    banner='<div class="banner" id="banner" tabindex="0" role="button" aria-label="活动通道：左右滑动切换场景，点击进入活动详情">'
       +'<img class="face-a" src="'+resolveImage("hero-corridor-a.webp")+'" alt="夜班医院走廊，冷白灯光下主角穿护士服左手拎包、右手与护士同事击掌，远处电子时钟 23:22，墙面标识员工通道">'
       +'<img class="face-b" id="face-b" src="'+resolveImage("hero-corridor-b.webp")+'" alt="">'
       +'<span class="ov ov-cold" id="ov-cold"></span>'
-      +'<span class="ov ov-warm" id="ov-warm"></span></div>';
+      +'<span class="ov ov-warm" id="ov-warm"></span><span class="hint">↔ 左右滑动切换场景</span></div>';
   }else{
-    banner='<div class="banner banner-lily" id="banner" tabindex="0" role="button" aria-label="第一招招聘示例物料：拿到一个岗，从哪下手？点击查看策划">'
-      +'<div class="bl-k">第一招 / LILY 招聘体验</div>'
-      +'<div class="bl-t">拿到一个岗，<br>从哪下手？</div>'
-      +'<div class="bl-s">把业务的原始需求告诉 Lily，先梳理出一份能交给负责人确认的招聘草案。</div></div>';
+    banner='<button class="banner" data-open="'+p.goOpen+'">'+(p.img?'<img src="'+resolveImage(p.img)+'" alt="'+esc(p.title)+'">':esc(p.title))+'</button>';
   }
   $("#home-proj").innerHTML=
     '<div class="banner-wrap">'+banner+"</div>"
@@ -487,16 +533,15 @@ function renderHome(){
     +'<h1 class="'+(p.id==="star"?"serif":"")+'">'+esc(p.title)+'</h1><div class="sub">'+esc(p.sub)+"</div>"
     +(p.status?'<div class="pstatus">'+esc(p.status)+"</div>":"")+"</div>"
     +(p.go?'<button class="go" data-open="'+p.goOpen+'">'+esc(p.go)+" →</button>":"")+"</div>"
-    +'<div class="proj-nav">'
-    +'<span class="side">'+(projIdx===1?'<button data-proj="0">← 上一项　我的球星通道</button>':"")+"</span>"
-    +'<span class="dots" role="tablist" aria-label="项目位置">'
-    +PROJECTS.map(function(x,i){return '<button data-dot="'+i+'" class="'+(i===projIdx?"on":"")+'" aria-label="切换到'+esc(x.title)+'"><i></i></button>'}).join("")
-    +"</span>"
-    +'<span class="side r">'+(projIdx===0?'<button data-proj="1">下一项　第一招 →</button>':"")+"</span>"
-    +"</div>"
-    +'<div class="plan-note"><div class="lab">策划视角</div>'+paras(p.plan)+"</div>"
-    +'<div class="feed-lab"><span class="fl-t">'+esc(p.feedLab)+'</span><span class="fl-s">'+esc(p.feedSub)+"</span></div>"
-    +feedHTML(p.notes.map(noteCard));
+    +(PROJECTS.length>1?'<div class="proj-nav"><span class="side">'
+      +(projIdx?'<button data-proj="'+(projIdx-1)+'">← 上一项</button>':"")+'</span>'
+      +'<span class="dots">'+PROJECTS.map(function(x,i){
+        return '<button data-proj="'+i+'" class="'+(i===projIdx?"on":"")+'" aria-current="'+(i===projIdx)+'" aria-label="'+esc(x.title)+'"><i></i></button>';
+      }).join("")+'</span><span class="side r">'
+      +(projIdx+1<PROJECTS.length?'<button data-proj="'+(projIdx+1)+'">下一项 →</button>':"")+'</span></div>':"")
+    +(p.notes&&p.notes.length?'<div class="feed-lab"><span class="fl-t">'+esc(p.feedLab)+'</span><span class="fl-s">'+esc(p.feedSub)+'</span></div>'
+      +feedHTML(p.notes.map(noteCard)):"");
+  $$("[data-proj]").forEach(function(d){d.onclick=function(){switchProject(+d.dataset.proj)};});
   bindBanner();
 }
 var faceAnim=null;
@@ -531,67 +576,35 @@ function switchProject(i){
 function bindBanner(){
   var bn=$("#banner"); if(!bn)return;
   setFace(faceP,false);
-  var sx=0,sy=0,st=0,down=false,dragged=false,snapTimer=null;
-  function snap(){ setFace(faceP>0.5?1:0,true); }
-  function armSnap(){
-    if(snapTimer)clearTimeout(snapTimer);
-    snapTimer=setTimeout(snap,250); /* 停止横移约250ms后吸附到最近的完整状态 */
-  }
-  function posP(e){
-    var r=bn.getBoundingClientRect();
-    return (e.clientX-r.left)/r.width;
-  }
+  var sx,sy,start,axis,pointer,ignoreClick=false;
   bn.addEventListener("pointerdown",function(e){
-    down=true;dragged=false;sx=e.clientX;sy=e.clientY;st=Date.now();
-    if(snapTimer)clearTimeout(snapTimer);
+    if(!e.isPrimary||e.button!==0)return;
+    sx=e.clientX;sy=e.clientY;pointer=e.pointerId;axis="";start=faceP;
+    ignoreClick=false;bn.setPointerCapture(pointer);
   });
   bn.addEventListener("pointermove",function(e){
-    if(projIdx!==0)return;
-    if(e.pointerType==="mouse"&&!down){
-      var target=posP(e);
-      if(Math.abs(target-faceP)>0.004)setFace(target,false);
-      armSnap();
-      return;
+    if(e.pointerId!==pointer)return;
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!axis&&Math.max(Math.abs(dx),Math.abs(dy))>8){
+      axis=Math.abs(dx)>Math.abs(dy)?"x":"y";ignoreClick=true;
     }
-    if(!down)return;
-    if(Math.abs(e.clientX-sx)>8&&Math.abs(e.clientX-sx)>Math.abs(e.clientY-sy))dragged=true;
-    if(dragged)setFace(posP(e),false); /* 手指横移连续控制变形，不与纵向滚动冲突 */
+    if(axis==="x")setFace(start+(start?-1:1)*Math.abs(dx)/bn.clientWidth,false);
   });
-  bn.addEventListener("pointerup",function(e){
-    if(!down)return; down=false;
-    var isClick=!dragged&&Math.abs(e.clientX-sx)<8&&Math.abs(e.clientY-sy)<8&&Date.now()-st<500;
-    if(isClick){
-      openDetail(projIdx===0?"star-activity":"lily-plan"); /* 点击整张主图进入详情 */
-      return;
-    }
-    if(projIdx===0)armSnap();
+  function finish(e){
+    if(e.pointerId!==pointer)return;
+    pointer=null;
+    if(axis==="x")setFace(e.type==="pointerup"&&Math.abs(e.clientX-sx)>Math.min(48,bn.clientWidth*.14)?1-start:start,true);
+    if(e.type==="pointercancel")ignoreClick=true;
+  }
+  bn.addEventListener("pointerup",finish);
+  bn.addEventListener("pointercancel",finish);
+  bn.addEventListener("click",function(e){
+    if(!ignoreClick||e.detail===0)openDetail(PROJECTS[projIdx].goOpen);
   });
-  bn.addEventListener("pointerleave",function(e){
-    if(e.pointerType!=="mouse")return;
-    if(snapTimer)clearTimeout(snapTimer);
-    if(projIdx===0&&!down)snap();
-  });
-  bn.addEventListener("pointercancel",function(){down=false;if(projIdx===0)snap();});
   bn.addEventListener("keydown",function(e){
-    if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(projIdx===0?"star-activity":"lily-plan");}
-    if(projIdx===0&&e.key==="ArrowRight"){e.preventDefault();setFace(1,true);}
-    if(projIdx===0&&e.key==="ArrowLeft"){e.preventDefault();setFace(0,true);}
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(PROJECTS[projIdx].goOpen);}
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();setFace(e.key==="ArrowRight"?1:0,true);}
   });
-  $$("[data-dot]").forEach(function(d){
-    d.addEventListener("click",function(){switchProject(+d.getAttribute("data-dot"));});
-  });
-  $$("[data-proj]").forEach(function(d){
-    d.addEventListener("click",function(){switchProject(+d.getAttribute("data-proj"));});
-  });
-}
-$("#tab-discover").addEventListener("click",function(){setPlanning(false)});
-$("#tab-plan").addEventListener("click",function(){setPlanning(true)});
-function setPlanning(on){
-  document.body.classList.toggle("planning",on);
-  $("#tab-discover").classList.toggle("on",!on);
-  $("#tab-plan").classList.toggle("on",on);
-  $("#tab-discover").setAttribute("aria-selected",String(!on));
-  $("#tab-plan").setAttribute("aria-selected",String(on));
 }
 
 /* ===== 市集 ===== */
@@ -601,34 +614,33 @@ var MARKET=[
  {id:"metro",img:"metro-real.webp",alt:"麻客串香门店实拍：南京地铁二号线线路灯箱，保留仙林中心站",title:"我在南京地铁二号线上加了一站",src:"麻客串香"},
  {id:"tanbar",img:"tanbar-scene-4.webp",alt:"探 Bar 万圣节活动当晚现场：南瓜灯、发光头饰与顾客背影",title:"趁夜色，大胆「鬼」混",src:"探Bar"}
 ];
+// 列表、概览和目录共用项目索引。角色与状态只摘录已确认的经历。
+var facts={
+  cpa:["校园招生","社团协调、讲座组织与团报","个人招到十余名付费学员，团队约 50 名（回忆口径）","2019 活动影集"],
+  sim:["校园卡推广","新生群运营、QQ 空间推广与渠道合作","团队及合作渠道合计约 500 张（回忆数据）","QQ 空间原帖"],
+  metro:["门店空间设计","参与投资，设计店内一处空间","二号线灯箱已落地，保留「仙林中心」站名","门店实拍"],
+  tanbar:["万圣节活动","参与活动策划","活动已举办，有海报、传播记录和现场实拍","现场实拍"]
+};
 $("#market-list").innerHTML=MARKET.map(function(m){
-  return '<button class="proj-card" data-open="'+m.id+'" aria-label="'+esc(m.src)+'：'+esc(m.title)+'">'
+  var f=facts[m.id];
+  return '<button class="proj-card" data-open="'+m.id+'">'
     +'<span class="cov"><img src="'+resolveImage(m.img)+'" alt="'+esc(m.alt)+'"'+(m.pos?' style="object-position:'+m.pos+'"':"")+'></span>'
-    +"<h2>"+esc(m.title)+'</h2><span class="src">'+esc(m.src)+"</span></button>";
+    +'<h2>'+esc(m.title)+'</h2><span class="src"><b>'+m.src+'</b> · '+f[0]+'　/　'+f[1]+'</span>'
+    +'<span class="outcome">'+f[2]+'</span></button>';
 }).join("");
+function overview(id){
+  var m=MARKET.find(function(x){return x.id===id}),f=facts[id];
+  return '<section class="overview"><div class="status">'+m.src+' · '+f[0]+'</div>'
+    +'<h2>'+esc(m.title)+'</h2><dl><dt>我的角色</dt><dd>'+f[1]+'</dd>'
+    +'<dt>项目结果</dt><dd>'+f[2]+'</dd></dl>'
+    +'<button class="jump" data-scroll-to="proof-'+id+'">查看'+f[3]+' ↓</button></section>';
+}
 
-/* ===== 如果…… ===== */
-(function(){
-  var frames=[
-    ["投进篮球","这辈子最漂亮的一球"],
-    ["朋友忘了按录像","镜头里什么都没有"],
-    ["你再进一个","只能重来"],
-    ["七次尝试，均未命中","× × × × × × ×"],
-    ["预录制，留下了第一球","● REC"]
-  ];
-  $("#if-page").innerHTML=
-    '<div class="if-head"><h1 class="serif">如果……</h1>'
-    +'<p class="q">如果一个人投进了这辈子最漂亮的一球，<br>负责拍摄的朋友却忘了按录像呢？</p></div>'
-    +'<div class="if-frames">'
-    +frames.map(function(f,i){
-      return '<div class="if-frame'+(i===frames.length-1?" last":"")+'"><span class="no">0'+(i+1)+'</span>'
-        +'<div class="ft">'+esc(f[0])+'</div><div class="fs">'+esc(f[1])+"</div></div>";
-    }).join("")
-    +"</div>"
-    +'<div class="if-reveal"><span class="cov"><img src="'+resolveImage("draft-x5.webp")+'" alt="篮球正落向篮筐"></span>'
-    +'<div class="row"><h2>《你再进一个》· 影石X5</h2><span class="tag">独立模拟提案</span></div>'
-    +"<p>预录制提前留住画面，精彩发生之前，记录已经开始。</p></div>";
-})();
+/* 独立提案使用各自的详情 id，无成稿时只保留栏目。 */
+var IDEAS=[];
+$("#if-page").innerHTML='<div class="if-head"><h1 class="serif">如果……</h1>'
+  +'<p class="status">个人创意提案 · 尚未落地</p>'
+  +(IDEAS.length?IDEAS.map(function(x){return linkRow(x.id,x.title)}).join(""):'<p class="empty">暂无公开提案</p>')+'</div>';
 
 /* ===== 我：账号与笔记（真实数据） ===== */
 var NOTES={
@@ -664,8 +676,7 @@ function meCard(key){
 function renderMe(acct){
   var a=ACCTS[acct];
   $("#acct-intro").innerHTML=a.intro
-    ?'<div class="acct-intro">'+esc(a.intro)+'<div class="stats">'+a.stats+'</div><div class="src-note">数据取自主页截图</div></div>'
-    :"";
+    ?'<div class="acct-intro">'+esc(a.intro)+'<div class="stats">'+a.stats+'</div><div class="src-note">数据取自主页截图</div></div>'    :'<div class="acct-intro"><b>北理汤某某</b>　'+ACCTS.beili.stats+'<br><b>汤某某</b>　'+ACCTS.tang.stats+'<div class="src-note">数据取自主页截图</div></div>';
   $("#me-feed").outerHTML=feedHTML(a.cards.map(meCard)).replace('class="feed"','class="feed me-feed" id="me-feed"');
 }
 $$(".me-tabs .t").forEach(function(t){
@@ -685,8 +696,7 @@ function bubR(text){
   return '<div class="bubble-row me"><span class="bava" aria-hidden="true">汤</span>'
     +'<span class="bubble">'+esc(text)+"</span></div>";
 }
-function stageDiv(id,text){return '<div class="stage-div" id="'+id+'">'+esc(text)+"</div>"}
-function projCard(body){return '<div class="proj-card2"><div class="pc-t">项目名片</div><div class="pc-b">'+esc(body)+"</div></div>"}
+function stageDiv(id,text){return '<div class="stage-div" data-stage="'+id+'">'+esc(text)+"</div>"}
 function pinMsg(text){return '<div class="pin-msg"><div class="pin-lab">置顶</div><div class="pin-t">'+esc(text)+"</div></div>"}
 function attach(title,inner,wide){
   return '<div class="attach'+(wide?" wide":"")+'">'+(title?'<div class="at-t">'+esc(title)+"</div>":"")+inner+"</div>";
@@ -748,8 +758,8 @@ var CHATS=[
     +attach("合成案例",
         '<div class="at-lab">申请材料</div><div class="code">HT-2026-00128</div>'
         +'<div class="at-lab" style="margin-top:14px">佐证合同</div>'
-        +'<div class="code">HT-2026-000<span class="diff" id="code-diff">128</span></div>'
-        +'<div class="src-note" style="margin-top:10px">合成示例，点编号看差异位置。</div>',true)
+        +'<div class="code">HT-2026-00<mark class="diff">0</mark>128</div>'
+        +'<div class="src-note" style="margin-top:10px">合成示例 · 编号差异已标出</div>',true)
     +bubL("浪",AVA.lang,"编号被读取了，但没有完成业务正确性核验。")
     +bubR("字段是否存在")
     +bubR("是否正确读取")
@@ -847,16 +857,37 @@ var CHATS=[
   }}
 ];
 function chatById(id){for(var i=0;i<CHATS.length;i++)if(CHATS[i].id===id)return CHATS[i];return null}
+var chatMeta={
+  qiwei:["实习项目","已完成70类客户异议规则升级"],
+  firstcall:["实习项目","方案已交付，页面设计中，尚未确认上线"],
+  contract:["实习期间的个人实践","审核流程与版本迭代 · 合成案例演示"],
+  ops:["实习项目","制作经营分析 PPT 并在周会上汇报"],
+  meal:["个人项目","产品原型 · PRD、Figma 交互原型与虚拟数据演示"]
+};
+CHATS=["qiwei","firstcall","contract","ops","meal"].map(chatById);
+// 结果只链接到本页已有材料或阶段，不生成外部附件路径。
+var samples={
+  qiwei:[1,"升级前后对比"],firstcall:[2,"脱敏情境示意"],contract:[4,"审核流程"],
+  ops:[3,"经营分析 PPT 示意"],meal:[3,"产品原型流程"]
+};
 function chatHTML(c){
+  var sample=samples[c.id];
   var chips=c.stages.map(function(s,i){
     return '<button data-stage-jump="st-'+c.id+"-"+i+'">'+esc(s.split(" · ")[1]||s)+"</button>";
   }).join("");
-  return '<div class="chat-body">'
-    +projCard(c.card)+pinMsg(c.pin)
-    +'<div class="stage-chips" aria-label="按阶段跳转">'+chips+"</div>"
-    +c.body()+"</div>";
+  return '<div class="chat-body"><div class="proj-card2"><div class="pc-t">项目名片</div>'
+    +'<div class="pc-b">'+esc(c.card)+'</div><div class="delivery">'+chatMeta[c.id][1]+'</div>'
+    +'<div class="actions"><button data-stage-jump="results">查看成果 ↓</button>'
+    +'<button data-stage-jump="st-'+c.id+'-0">查看过程 ↓</button></div></div>'
+    +pinMsg(c.pin)+'<div class="stage-chips" aria-label="按阶段跳转">'+chips+"</div>"
+    +c.body()+'<section class="results" data-stage="results"><h3>项目成果</h3><ul>'
+    +c.results.map(function(item){return '<li>'+esc(item)+'</li>'}).join("")+'</ul>'
+    +'<button class="jump" data-stage-jump="st-'+c.id+'-'+sample[0]+'">查看'+sample[1]+' ↑</button>'
+    +'<h3>关键判断</h3>'+paras(c.key)
+    +'<button class="jump" data-stage-jump="top">返回项目名片 ↑</button></section></div>';
 }
-var selChat="qiwei";
+function chatLabel(c){return chatMeta[c.id][0]+" · 本人工作复盘"}
+var selChat="qiwei", paneOffsets={};
 function renderMsgList(){
   $("#msg-list").innerHTML=CHATS.map(function(c){
     return '<button class="msg-row'+(c.id===selChat?" sel":"")+'" data-chat="'+c.id+'" aria-label="'+esc(c.name)+'">'
@@ -866,28 +897,27 @@ function renderMsgList(){
   }).join("");
 }
 function renderMsgPane(){
-  var c=chatById(selChat); if(!c)return;
-  $("#msg-pane").innerHTML=
-    '<div class="pane-head"><div class="pt">'+esc(c.name)+'</div>'
-    +'<div class="ps">根据实际项目经历整理</div>'
-    +'<button class="more-btn" data-open="chatinfo-'+c.id+'" aria-label="会话资料">···</button></div>'
-    +chatHTML(c);
+  var pane=$("#msg-pane"),c=chatById(selChat);
+  if(!wide.matches){pane.replaceChildren();return;}
+  pane.innerHTML='<div class="pane-head"><div class="pt">'+esc(c.name)+'</div>'
+    +'<div class="ps">'+chatLabel(c)+'</div></div>'+chatHTML(c);
+  pane.scrollTop=paneOffsets[selChat]||0;
 }
 $("#msg-list").addEventListener("click",function(e){
-  var b=e.target.closest?e.target.closest("[data-chat]"):null;
+  var b=e.target.closest("[data-chat]");
   if(!b)return;
-  selChat=b.getAttribute("data-chat");
-  renderMsgList(); renderMsgPane();
-  if(window.innerWidth<900)openDetail("chat-"+selChat);
-  else $("#msg-pane").scrollTop=0;
+  var id=b.dataset.chat;
+  if(!wide.matches){openDetail("chat-"+id);return;}
+  if(id===selChat){$("#msg-pane").scrollTop=0;return;}
+  visit("messages",[],id);
 });
 
 /* ===== 详情 ===== */
 function virtualPost(p){
   var slides=p.imgs.map(function(im){
     return '<figure><img src="'+resolveImage(im[0])+'" alt="'+esc(im[1])+'"></figure>';}).join("");
-  var dots=p.imgs.length>1?'<div class="car-dots" aria-hidden="true">'
-    +p.imgs.map(function(_,i){return '<i class="'+(i===0?"on":"")+'"></i>'}).join("")+"</div>":"";
+  var dots=p.imgs.length>1?'<div class="car-dots" aria-label="切换图片">'
+    +p.imgs.map(function(_,i){return '<button data-slide="'+i+'" aria-label="第 '+(i+1)+' 张图"><i class="'+(i===0?"on":"")+'"></i></button>'}).join("")+"</div>":"";
   var comments=p.comments.map(function(c){
     return '<div class="comment"><span class="ava" aria-hidden="true">'+esc(c.name.charAt(0))+"</span>"
       +'<span><span class="cn">'+esc(c.name)+"</span>"
@@ -901,17 +931,16 @@ function virtualPost(p){
     +"<h2>"+esc(p.title)+"</h2>"
     +paras(p.body)
     +'<div class="post-tags">'+esc(p.tags)+"</div>"
-    +'<div class="comments"><div class="c-head">评论</div>'+comments+"</div>";
+    +'<div class="comments"><div class="c-head">模拟评论</div>'+comments+"</div>";
 }
 var DETAILS={
- "star-activity":{title:"活动详情",flush:true,html:function(){
-   return fig("hero-corridor-b.webp","球星通道：主角穿白色3号球衣与右侧球迷击掌，记分牌显示23:24，HOME与AWAY分列两侧，墙面标识球星通道","","full")
-   +'<h2 class="hero-title serif">我的球星通道</h2>'
+ "star-activity":{title:"活动详情",sub:"个人策划 · 未发布",html:function(){
+   var p=PROJECTS.find(function(x){return x.id==="star"});
+   return '<h2 class="hero-title serif">'+esc(p.title)+'</h2>'
    +'<div class="hero-sub">请各位球星，从员工通道入场。</div>'
-   +'<button class="film-wrap" data-open="storyboard" aria-label="查看《23:24｜等我呢。》宣传片分镜">'
-   +'<img src="'+resolveImage("draft-storyboard.webp")+'" alt="《23:24｜等我呢。》分镜：医院走廊与红钟">'
-   +'<span class="play" aria-hidden="true">▶</span></button>'
-   +'<div class="film-cap"><span class="ft">《23:24｜等我呢。》</span><span class="fs">宣传片 · 分镜</span></div>'
+   +'<button class="jump" data-open="storyboard">查看《23:24｜等我呢。》分镜 →</button>'
+   +'<div class="sub-h">活动介绍</div>'
+   +fig("hero-corridor-b.webp","球星通道：主角穿白色3号球衣与右侧球迷击掌，记分牌显示23:24，HOME与AWAY分列两侧，墙面标识球星通道","","full")
    +'<div class="launch">'
    +paras(["有人的球员通道在球馆里。\n有人的在医院、后厨、工地，或者一辆货车的驾驶室里。",
      "每天到了某个时间，你会脱下工作服，换上球衣。",
@@ -920,9 +949,16 @@ var DETAILS={
      "拍下你从下班到上场的那一分钟。",
      "让我们看看，你的球星通道在哪里。"]).replace(/\n/g,"<br>")
    +"</div>"
-   +'<div class="sub-h">参与方式</div>'
+   +'<div class="sub-h">创意洞察</div>'+paras(p.plan.slice(0,3))
+   +'<div class="sub-h">参与机制</div>'
    +paras(["拍下你从下班到上场的那一分钟，带话题 #我的球星通道 发布。"])
-   +'<div class="sub-h">线下折板墙</div>'
+   +'<div class="sub-h">宣传片分镜</div>'
+   +'<button class="film-wrap" data-open="storyboard" aria-label="查看《23:24｜等我呢。》宣传片分镜">'
+   +'<img src="'+resolveImage("draft-storyboard.webp")+'" alt="《23:24｜等我呢。》分镜：医院走廊与红钟">'
+   +'<span class="play" aria-hidden="true">查看分镜</span></button>'
+   +'<div class="film-cap"><span class="ft">《23:24｜等我呢。》</span><span class="fs">宣传片 · 分镜</span></div>'
+   +'<div class="sub-h">执行方案</div>'+paras(p.plan.slice(3))
+   +'<div class="sub-h">相关物料 · 线下折板墙</div>'
    +fig("note-prism.webp","双面折板墙创意示意：走过时身份由员工变为球星","")
    +'<div class="wall-cap"><span>左边走是上班，右边走是上场。</span><span>创意示意</span></div>';}},
  "storyboard":{title:"23:24｜等我呢。",html:function(){
@@ -965,54 +1001,22 @@ var DETAILS={
    tags:"#我的球星通道",
    comments:[
      {name:"打球的厨子",text:"入场时间写收档时间，还是到球场的时间？",reply:"汤家义：写你推开那扇门的时间。那一刻你已经是球星了。"}]});}},
- "lily-plan":{title:"第一招 · 查看策划",html:function(){
-   return '<span class="tag">方案物料</span><h2>第一招</h2>'+'<div class="status">Lily 新人开工计划 · 参赛方案 · 已提交</div>'
-   +paras(["我把这次推广放在新人第一次独立负责一个岗位的时候。主管交接工作，顺手把一篇带有示例的文章发给新人。",
-     "新人把示例里的岗位和业务要求换成手上这份需求，发给 Lily。先拿到一版候选人画像、简历里可以核对的依据，以及还要向主管确认的问题。",
-     "哪些条件必须满足，和主管确认后，再回到原来的对话里继续寻访、初筛。",
-     "我负责选择切入场景、判断方案和提出修改意见，制作过程中使用了 AI 辅助。"])
-   +fig("lily-example-card.webp","招聘示例局部：「先试试这句话」与可替换的岗位、目标示例句","01 · 把岗位要求换成自己的")
-   +fig("lily-article-body.webp","公众号文章原稿正文局部：第一次独立招人，你可能也遇到过小林的难题","02 · 主管转给新人的那篇文章")
-   +fig("lily-note1.webp","《第一招》短片关键帧：森林背景与片名","03 · 第一次独立招人 · V10 关键帧")
-   +'<div class="sub-h">早期方案迭代</div>'
-   +fig("draft-chair.webp","空舞台上的一把导演椅","《一部还没拍完的广告》· 早期 AI 样片 · 未采用")
-   +paras(["早期样片里，舞台、灯光、导演椅都有了。我看完以后还有一个问题，谁会去用 Lily？",
-     "后来我把故事放到了一个更具体的时刻。一个新人，刚刚接到第一个要自己负责的岗位。"]);}},
- "lily-n1":{title:"第一次独立招人",html:function(){
-   return '<span class="tag">方案物料</span><h2>第一次独立招人</h2><div class="status">03 · V10 短片关键帧</div>'
-   +fig("lily-note1.webp","《第一招》短片关键帧：森林背景与片名","V10 关键帧")
-   +paras(["我把这次推广放在新人第一次独立负责一个岗位的时候。主管交接工作，顺手把一篇带有示例的文章发给新人。"]);}},
- "lily-n2":{title:"主管转给新人的那篇文章",html:function(){
-   return '<span class="tag">方案物料</span><h2>主管转给新人的那篇文章</h2><div class="status">02 · 公众号文章原稿</div>'
-   +fig("lily-article-body.webp","公众号文章原稿正文局部：第一次独立招人，你可能也遇到过小林的难题","文章原稿正文局部")
-   +paras(["新人把示例里的岗位和业务要求换成手上这份需求，发给 Lily。先拿到一版候选人画像、简历里可以核对的依据，以及还要向主管确认的问题。"]);}},
- "lily-n3":{title:"把岗位要求换成自己的",html:function(){
-   return '<span class="tag">方案物料</span><h2>把岗位要求换成自己的</h2><div class="status">01 · 招聘示例物料</div>'
-   +fig("lily-example-card.webp","招聘示例局部：「先试试这句话」与可替换的岗位、目标示例句","招聘示例局部")
-   +paras(["哪些条件必须满足，和主管确认后，再回到原来的对话里继续寻访、初筛。"]);}},
  "cpa":{title:"中公财经",flush:true,html:function(){
-   var opts=["介绍CPA的就业前景","给出团报优惠","先送一套初级会计课程"];
    var steps=[
      ["学院社团协调","先找到能把学生聚起来的社团和学院渠道。"],
      ["讲座组织","组织5–6场职业规划讲座，现场讲清考证路径。"],
      ["降低尝试门槛","免费领取初级会计网课，先体验再决定。"],
-     ["团报组班","组起2个CPA班、1个ACCA班。"],
-     ["最终结果","团队约50名付费学员，其中我个人招到十余名（回忆口径）。"]
+     ["团报组班","组起2个CPA班、1个ACCA班。"]
    ];
-   return fig("cpa-room.webp","中公财经教室全景：讲台与背向镜头的学生","","full")
-   +'<h2 class="hero-title" style="font-size:20px">卖CPA课，我为什么先送了一套初级会计课？</h2>'
-   +paras(["面前坐着一群大学生。\n有人想考证，有人甚至还不知道CPA是什么。","现在，你要向他们推荐一门CPA课程。"]).replace(/\n/g,"<br>")
-   +'<div class="decision" role="group" aria-label="招生决策三选项">'
-   +opts.map(function(o,i){
-     return '<button data-decision="'+i+'" class="'+(i===2?"sel":"")+'" aria-pressed="'+(i===2)+'"><span>'+esc(o)+"</span>"
-       +(i===2?'<span class="mine">我当时的选择</span>':"")+"</button>";
-   }).join("")+"</div>"
+   return overview("cpa")
+   +'<div class="sub-h">当时的选择</div>'
+   +paras(["面前坐着一群大学生。有人想考证，有人甚至还不知道CPA是什么。"])
    +paras(["先送一套初级会计网课，让还没想清楚的人先学起来；再用团报，把一个人报名变成一群人一起报名。"])
    +'<div class="step-list">'
    +steps.map(function(s){
      return '<div class="st-row"><div class="st-t">'+esc(s[0])+'</div><div class="st-c">'+esc(s[1])+"</div></div>";
    }).join("")+"</div>"
-   +'<div class="sub-h">2019 活动影集</div>'
+   +'<div class="sub-h" id="proof-cpa">2019 活动影集</div>'
    +'<div class="album">'
    +fig("cpa-room.webp","中公财经讲座全景","讲座全景")
    +fig("cpa-table.webp","中公财经小组讨论","小组讨论")
@@ -1021,7 +1025,8 @@ var DETAILS={
    +"</div>"
    +'<p class="src-note">影集含夏令营活动照片，仅作当年活动记录。</p>';}},
  "sim":{title:"中国移动",html:function(){
-   return '<div class="qq-card">'
+   return overview("sim")
+   +'<div class="qq-card">'
    +'<div class="qq-top"><span class="qq-ava" aria-hidden="true">新</span>'
    +'<span><span class="qq-name" style="display:block">2018级新生群</span>'
    +'<span class="qq-count">群成员约2000人</span></span></div>'
@@ -1029,23 +1034,21 @@ var DETAILS={
    +'<div class="qq-rule">禁止在群内发布广告。<br>禁止私聊推销。</div>'
    +'<div class="qq-src">依据当时经历整理</div></div>'
    +'<p class="qq-say">这两条规矩是我定的。<br>那年，我正好在卖校园卡。</p>'
-   +'<button class="qq-enter" data-scroll-to="qq-space">看看群主的QQ空间</button>'
-   +'<div class="sub-h" id="qq-space" style="scroll-margin-top:64px">2018 · QQ空间</div>'
+   +'<div class="sub-h">迎新与渠道合作</div>'
+   +paras(["开学迎新现场与渠道合作同步推进。"])
+   +'<div class="qq-end">'
+   +paras(["当时我把答疑和卖卡放在两个地方。\n群里解决新生的问题，自己的空间里发广告。",
+     "想买卡的人可以来找我，不想买的人也可以继续留在群里。"]).replace(/\n/g,"<br>")
+   +'</div><div class="sub-h" id="proof-sim">2018 · QQ 空间历史截图</div>'
    +'<figure class="long-shot"><img src="'+resolveImage("qq-mengxin1.webp")+'" alt="2018 年 QQ 空间原帖截图：「写给小萌新们」上半">'
    +'<img src="'+resolveImage("qq-mengxin2.webp")+'" alt="2018 年 QQ 空间原帖截图：「写给小萌新们」下半，二维码已打码">'
    +"<figcaption>《写给小萌新们》· 历史截图</figcaption></figure>"
    +'<div class="qq-post"><img src="'+resolveImage("qq-bingbang.webp")+'" alt="2018 年 5 月 15 日 QQ 空间原帖：冰棒广告，二维码与好友名单已打码">'
    +'<div class="qp-cap">2018.05.15 冰棒广告 · 681浏览 · 63赞</div></div>'
    +'<div class="qq-post"><img src="'+resolveImage("qq-kashen.webp")+'" alt="2018 年 7 月 12 日 QQ 空间原帖：《我不是卡神》，好友名单已打码">'
-   +'<div class="qp-cap">2018.07.12《我不是卡神》· 479浏览 · 70赞</div></div>'
-   +'<div class="sub-h">迎新与渠道合作</div>'
-   +paras(["开学迎新现场与渠道合作同步推进。团队及合作渠道合计约500张（回忆数据）。"])
-   +'<div class="qq-end">'
-   +paras(["当时我把答疑和卖卡放在两个地方。\n群里解决新生的问题，自己的空间里发广告。",
-     "想买卡的人可以来找我，不想买的人也可以继续留在群里。"]).replace(/\n/g,"<br>")
-   +"</div>";}},
+   +'<div class="qp-cap">2018.07.12《我不是卡神》· 479浏览 · 70赞</div></div>';}},
  "metro":{title:"麻客串香",html:function(){
-   return '<h2 class="hero-title" style="font-size:21px;margin-top:6px">我在南京地铁二号线上加了一站</h2>'
+   return overview("metro")
    +'<div class="metro-tabs" role="tablist" aria-label="构想与落地切换">'
    +'<button data-metro="concept" class="on" role="tab" aria-selected="true">最初的构想</button>'
    +'<button data-metro="real" role="tab" aria-selected="false">最后的落地</button></div>'
@@ -1060,43 +1063,46 @@ var DETAILS={
    +paras(["在仙林读了四年书，毕业后把店开回仙林大学城。客人大多是附近的学生，也有毕业后回来的人。对他们来说，仙林中心不只是一个站名。",
      "所以我选了南京地铁二号线。最初我想把「仙林中心」直接换成「麻客串香」，在学则路和羊山湖之间标一颗五角星。熟悉这条线的人，看到这里才会发现，多了一家自己吃过的店。",
      "最后装起来的灯箱保留了「仙林中心」，中间加了一块黑色电子屏，店名从屏幕上滚过去。"])
-   +'<div id="metro-img-concept">'+fig("metro-concept.webp","原始构思复原：仙林中心被替换为麻客串香，红星标记站点","最初的构想 · AI复原")+"</div>"
-   +'<div id="metro-img-real" style="display:none">'+fig("metro-real.webp","麻客串香门店实拍：二号线灯箱保留仙林中心，中间黑色电子屏滚动店名","最后的落地 · 门店实拍")
-   +fig("metro-wide.webp","麻客串香门店实拍全景，大吊灯带出空间","门店实拍")+"</div>";}},
+   +'<div class="sub-h" id="proof-metro">门店实拍</div>'
+   +'<div id="metro-img-real">'+fig("metro-real.webp","麻客串香门店实拍：二号线灯箱保留仙林中心，中间黑色电子屏滚动店名","最后的落地 · 门店实拍")
+   +fig("metro-wide.webp","麻客串香门店实拍全景，大吊灯带出空间","门店实拍")+"</div>"
+   +'<div class="sub-h">构想复原</div>'
+   +'<div id="metro-img-concept">'+fig("metro-concept.webp","原始构思复原：仙林中心被替换为麻客串香，红星标记站点","最初的构想 · AI复原")+"</div>";}},
  "tanbar":{title:"探Bar",flush:true,html:function(){
-   return fig("tanbar-scene-4.webp","探 Bar 万圣节活动当晚现场全景：南瓜灯、发光头饰与顾客背影","","full")
-   +'<h2 class="hero-title serif" style="font-size:24px">趁夜色，大胆「鬼」混</h2>'
+   return overview("tanbar")
    +'<div class="hero-sub">探Bar万圣节 · 2019.10.31–11.02 · 南京大成名店三楼</div>'
    +'<div class="sub-h">活动前</div>'
    +'<div class="tanbar-pair">'
    +fig("tanbar-poster.webp","探Bar 万圣节原始海报，二维码已打码","活动海报")
    +fig("tanbar-moments.webp","探Bar 万圣节朋友圈传播截图，头像、昵称与二维码已打码","朋友圈传播")
    +"</div>"
-   +'<div class="sub-h">活动中</div>'
+   +'<div class="sub-h">活动中 · 活动机制（抽奖结果未核实）</div>'
    +paras(["活动持续三天，全场酒水8.5折。女生到店送一杯特调鸡尾酒，每桌消费满200元送果盘和小吃各一份。进店有发光牛角、手指灯，每晚抽一位幸运顾客送出神秘大礼。",
      "除了每晚抽一份大礼，我们还做了小程序抽奖。酒水有一定的毛利空间，我想把中奖机会留给更多人。奖品以酒水折扣为主，不设最低消费，当晚兑换。"])
+   +'<div class="sub-h" id="proof-tanbar">活动现场</div>'
+   +fig("tanbar-scene-4.webp","探 Bar 万圣节活动当晚现场全景：南瓜灯、发光头饰与顾客背影","","full")
    +'<div class="sub-h" style="font-size:15px">海报上的发光头饰，当晚戴在了客人头上</div>'
    +fig("tanbar-scene-3.webp","顾客与翅膀背景墙、万圣节装饰，发光头饰在现场","万圣节活动当晚 · 现场实拍")
-   +'<div class="sub-h">活动现场</div>'
    +fig("tanbar-scene-1.webp","红紫色灯光下的吧台、南瓜灯与空场布置","活动现场布置")
    +fig("tanbar-scene-5.webp","红色灯光下的顾客与桌面全景","万圣节活动当晚")
    +fig("tanbar-scene-2.webp","探 Bar 蓝色门头","探 Bar 门店");}},
  "resume":{title:"汤家义 · 简历",html:function(){
    return "<h2>汤家义</h2>"
-   +'<div class="resume-sec"><h3>我的故事</h3>'
-   +paras(["本科时，我在自己建的新生群里定了条规矩，不准发广告。那年我正好在卖校园卡。",
-     "毕业后，我在仙林投资了一家串串店。考了五次研才到北理。现在我在小红书写备考经历，也写学校里的新鲜事。"])
-   +"</div>"
+   +'<div class="sub-h">教育经历</div>'
    +'<div class="resume-sec"><h3>北京理工大学　数据科学 · 硕士在读</h3><div class="when">2025.09 – 预计 2028.06</div></div>'
    +'<div class="resume-sec"><h3>南京财经大学　金融数学 · 本科</h3><div class="when">2017.09 – 2021.06</div></div>'
+   +'<div class="sub-h">实习经历</div>'
    +'<div class="resume-sec"><h3>猎聘　企业业务部 · 商业运营策略中心</h3><div class="when">AI 效能运营实习生 · 2026.11 起</div>'
-   +paras(["评审渠道首通话术，整理 47 个渠道的沟通方案。参与企微 AI 销售辅助策略优化，交付 4 项建议和验收标准。"])
-   +'<button class="link-row" data-open="chat-firstcall">猎聘 · 首通开场白<span>›</span></button>'
-   +'<button class="link-row" data-open="chat-qiwei">猎聘 · 企微AI销售助手<span>›</span></button></div>'
+   +paras(["评审渠道首通话术，整理 47 个渠道的沟通方案。参与企微 AI 销售辅助策略优化，交付 4 项建议和验收标准。"])+"</div>"
    +'<div class="resume-sec"><h3>浪潮计算机科技有限公司　产品营销实习生 · 政企 PC</h3><div class="when">2026.08 – 2026.11</div>'
-   +paras(["整理教育市场资料，对比四家厂商的产品。按机型和 CPU 路线拆解经营数据，制作经营分析 PPT 并在周会上汇报。"])
-   +'<button class="link-row" data-open="chat-ops">浪潮 · 政企PC经营分析<span>›</span></button>'
-   +'<button class="link-row" data-open="chat-contract">浪潮 · 合同审核Skill<span>›</span></button></div>';}},
+   +paras(["整理教育市场资料，对比四家厂商的产品。按机型和 CPU 路线拆解经营数据，制作经营分析 PPT 并在周会上汇报。"])+"</div>"
+   +'<div class="sub-h">代表项目</div>'+projectLinks()+chatLinks()
+   +'<div class="sub-h">能力与工具</div>'
+   +paras(["用户洞察 / 创意与商业化 / 数据分析与AI应用","Skill 迭代、Figma 交互原型、经营分析 PPT"])
+   +'<div class="sub-h">其他实践</div>'+marketLinks()+linkRow("note-FG","双账号内容运营 · 选题复盘")
+   +'<div class="sub-h">我的故事</div>'
+   +paras(["本科时，我在自己建的新生群里定了条规矩，不准发广告。那年我正好在卖校园卡。",
+     "毕业后，我在仙林投资了一家串串店。考了五次研才到北理。现在我在小红书写备考经历，也写学校里的新鲜事。"]);}},
  /* 教育市场竞品分析：移出核心会话列表，原始内容保留 */
  "edu":{title:"浪潮 · 教育市场",html:function(){
    return '<div class="status">浪潮 · 教育市场</div>'
@@ -1106,21 +1112,23 @@ var DETAILS={
      "我的判断是把办公电脑换新和教室整体建设分开写：一份先把单台电脑的要求列清楚，另一份先把整间教室里要配合使用的设备和软件列清楚。",
      "交付物为教育市场竞品矩阵；上面两份方案的拆法是实习后的个人复盘，不是当时已交付的方案。"]);}}
 };
+function linkRow(id,label,sub){
+  return '<button class="link-row" data-open="'+id+'"><span aria-hidden="true">›</span>'+esc(label)
+    +(sub?'<small>'+esc(sub)+'</small>':"")+'</button>';
+}
+function projectLinks(){return PROJECTS.map(function(p){return linkRow(p.goOpen,p.title)}).join("")}
+function marketLinks(){return MARKET.map(function(m){return linkRow(m.id,m.src,facts[m.id][0])}).join("")}
+function chatLinks(){return CHATS.map(function(c){return linkRow("chat-"+c.id,c.name,chatMeta[c.id][0])}).join("")}
+DETAILS.directory={title:"项目目录",html:function(){
+  return '<div class="directory"><h3>创意策划</h3>'+projectLinks()
+    +'<h3>商业实践</h3>'+marketLinks()
+    +'<h3>AI 与业务实践</h3>'+chatLinks()
+    +'<h3>独立创意</h3>'+(IDEAS.length?IDEAS.map(function(x){return linkRow(x.id,x.title)}).join(""):'<div class="status">暂无公开提案</div>')
+    +'<h3>内容运营</h3>'+linkRow("note-FG","双账号选题复盘")
+    +'<button class="link-row" data-accounts>北理汤某某 / 汤某某<span>›</span></button></div>';
+}};
 CHATS.forEach(function(c){
-  DETAILS["chat-"+c.id]={title:c.name,sub:"根据实际项目经历整理",chat:true,more:"chatinfo-"+c.id,
-    html:function(){return chatHTML(c)}};
-  DETAILS["chatinfo-"+c.id]={title:"会话资料",chat:true,html:function(){
-    return '<div class="chat-body">'
-      +'<div class="proj-card2"><div class="pc-t">'+esc(c.name)+'</div><div class="pc-b">'+esc(c.card)+"</div></div>"
-      +'<div class="info-rows">'
-      +'<button class="ir" data-expand="key">关键消息<span class="chev">›</span></button>'
-      +'<div class="info-expand" data-expand-panel="key" style="display:none">'
-      +c.key.map(function(k){return bubR(k)}).join("")+"</div>"
-      +'<button class="ir" data-expand="results">项目成果<span class="chev">›</span></button>'
-      +'<div class="info-expand" data-expand-panel="results" style="display:none">'
-      +c.results.map(function(r){return '<div class="kv"><span>'+esc(r)+"</span></div>"}).join("")
-      +"</div></div></div>";
-  }};
+  DETAILS["chat-"+c.id]={title:c.name,sub:chatLabel(c),chat:true,html:function(){return chatHTML(c)}};
 });
 Object.keys(NOTES).forEach(function(k){
   var n=NOTES[k];
@@ -1140,24 +1148,110 @@ Object.keys(NOTES).forEach(function(k){
   }};
 });
 
-/* 详情栈 + 浏览器历史：打开详情 pushState，系统/浏览器返回逐级退出，
-   返回时恢复上一层详情的滚动位置；退到页面时恢复页面滚动与原状态 */
-var detailEntries=[], detailDepth=0, pageScrollBeforeDetail=0, historyOK=true;
-try{ history.replaceState({detailDepth:0},""); }catch(e){ historyOK=false; }
+/* 每次访问保留实际来源。详情共用一个面板，暂存下层内容，返回时复原。 */
+var wide=matchMedia("(min-width:900px)"),curPage="home",scrollPos={},active=null;
+var trail=[],cursor=-1,historyOK=true;
+function savePosition(){
+  if(!active)return;
+  active.y=window.scrollY;
+  scrollPos[curPage]=active.y;
+  if(curPage==="messages"&&wide.matches){
+    active.pane=paneOffsets[selChat]=$("#msg-pane").scrollTop;
+  }
+  var entry=active.stack.at(-1);
+  if(!entry)return;
+  entry.sheetScroll=$("#detail-sheet").scrollTop;
+  var car=$("[data-carousel]",$("#detail-body"));
+  entry.slide=car?car.scrollLeft:0;
+  entry.nodes=document.createDocumentFragment();
+  entry.nodes.append(...$("#detail-body").childNodes);
+}
+function showVisit(next){
+  var old=active;
+  savePosition();
+  active=next;curPage=next.page;
+  $$(".page").forEach(function(el){el.classList.toggle("on",el.dataset.page===curPage)});
+  $$(".tabbar button").forEach(function(b){
+    b.classList.toggle("on",b.dataset.nav===curPage);
+    if(b.dataset.nav===curPage)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+  });
+  selChat=next.chat;
+  if(curPage==="messages"&&wide.matches){
+    renderMsgList();renderMsgPane();
+    if(next.pane!=null)$("#msg-pane").scrollTop=next.pane;
+  }else $("#msg-pane").replaceChildren();
+  var top=next.stack.at(-1);
+  if(top)renderDetailEntry(top,true);
+  else{
+    $("#detail").classList.remove("on");
+    document.body.style.overflow="";
+    $("#app").inert=$(".tabbar").inert=false;
+  }
+  if(next.accounts){
+    next.y=$("#accounts").getBoundingClientRect().top+window.scrollY-60;
+    next.accounts=false;
+  }
+  window.scrollTo(0,next.y);
+  if(old&&old.stack.length>next.stack.length&&old.trigger&&old.trigger.isConnected)
+    old.trigger.focus({preventScroll:true});
+}
+function visit(page,stack,chat,accounts){
+  var id=stack.length?stack.at(-1).id:page==="messages"&&wide.matches?"chat-"+chat:page;
+  var next={page:page,stack:stack,chat:chat,accounts:accounts,
+    y:page===curPage?window.scrollY:scrollPos[page]||0,trigger:document.activeElement};
+  trail.length=++cursor;trail.push(next);
+  if(historyOK){
+    try{history[cursor?"pushState":"replaceState"]({folio:cursor},"","#"+id);}
+    catch(e){historyOK=false;}
+  }
+  showVisit(next);
+}
+function openDetail(id){
+  if(Object.hasOwn(DETAILS,id)&&id!=="edu")visit(curPage,active.stack.concat({id:id}),selChat);
+}
+function closeDetail(){
+  if(!active.stack.length)return;
+  if(historyOK)history.back();
+  else showVisit(trail[--cursor]);
+}
+window.addEventListener("popstate",function(e){
+  if(e.state&&trail[e.state.folio]){cursor=e.state.folio;showVisit(trail[cursor]);}
+  else if(location.hash)openHash(location.hash.slice(1));
+});
+function openHash(id){
+  if(["market","drafts","messages","me"].includes(id)){visit(id,[],selChat);return;}
+  if(!Object.hasOwn(DETAILS,id)||id==="edu")return;
+  var page=MARKET.some(function(m){return m.id===id})?"market":
+    id.startsWith("chat-")?"messages":id.startsWith("note-")?"me":"home";
+  if(page!=="home")visit(page,[],selChat);
+  if(id==="storyboard")openDetail("star-activity");
+  if(id==="note-F"||id==="note-G")$('[data-acct="'+(id==="note-F"?"beili":"tang")+'"]').click();
+  openDetail(id);
+}
+function initRoutes(){
+  var initial=location.hash.slice(1);
+  if("scrollRestoration" in history)history.scrollRestoration="manual";
+  visit("home",[],selChat);
+  if(initial)openHash(initial);
+}
+wide.addEventListener("change",function(){
+  if(curPage==="messages")renderMsgPane();
+});
+
 function renderDetailEntry(entry,restore){
   var d=DETAILS[entry.id]; if(!d)return;
   $("#detail-title").textContent=d.title;
   var sub=$("#detail-sub");
   sub.textContent=d.sub||""; sub.style.display=d.sub?"":"none";
-  var more=$("#detail-more");
-  more.classList.toggle("on",!!d.more);
-  more.setAttribute("data-open",d.more||"");
   var sheet=$("#detail-sheet"), body=$("#detail-body");
   sheet.classList.toggle("chat",!!d.chat);
   body.className="body"+(d.flush?" flush":"")+(d.chat?" chat-wrap":"");
   body.style.padding=d.chat?"0":"";
-  body.innerHTML=d.html();
-  $$("[data-carousel]",body).forEach(function(car){
+  if(restore&&entry.nodes)body.replaceChildren(entry.nodes);
+  else body.innerHTML=d.html();
+  $("#detail").setAttribute("aria-label",d.title);
+  $("#app").inert=$(".tabbar").inert=true;
+  if(!restore||!entry.nodes)$$("[data-carousel]",body).forEach(function(car){
     var dots=car.nextElementSibling;
     car.addEventListener("scroll",function(){
       if(!dots||!dots.classList.contains("car-dots"))return;
@@ -1168,85 +1262,43 @@ function renderDetailEntry(entry,restore){
   $("#detail").classList.add("on");
   document.body.style.overflow="hidden";
   sheet.scrollTop=(restore&&entry.sheetScroll!=null)?entry.sheetScroll:0;
+  if(restore&&entry.slide){var car=$("[data-carousel]",body);if(car)car.scrollLeft=entry.slide;}
+  $("#detail-back").focus({preventScroll:true});
 }
-function openDetail(id){
-  if(!DETAILS[id])return;
-  if(detailDepth===0)pageScrollBeforeDetail=window.scrollY;
-  else if(detailEntries[detailDepth-1])detailEntries[detailDepth-1].sheetScroll=$("#detail-sheet").scrollTop;
-  detailEntries.length=detailDepth;
-  var entry={id:id,sheetScroll:null};
-  detailEntries.push(entry);
-  detailDepth++;
-  renderDetailEntry(entry,false);
-  if(historyOK){
-    try{ history.pushState({detailDepth:detailDepth},""); }
-    catch(e){ historyOK=false; }
-  }
-  $("#detail-back").focus();
-}
-function applyDetailDepth(target){
-  target=Math.max(0,Math.min(detailEntries.length,target));
-  if(target===detailDepth)return;
-  detailDepth=target;
-  if(detailDepth===0){
-    $("#detail").classList.remove("on");
-    document.body.style.overflow="";
-    window.scrollTo(0,pageScrollBeforeDetail);
-  }else{
-    renderDetailEntry(detailEntries[detailDepth-1],true);
-  }
-}
-function closeDetail(){
-  if(detailDepth===0)return;
-  if(historyOK){ history.back(); }
-  else applyDetailDepth(detailDepth-1);
-}
-window.addEventListener("popstate",function(e){
-  var target=(e.state&&typeof e.state.detailDepth==="number")?e.state.detailDepth:0;
-  applyDetailDepth(target);
-});
 $("#detail-back").addEventListener("click",closeDetail);
 $("#detail-scrim").addEventListener("click",closeDetail);
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&$("#detail").classList.contains("on"))closeDetail();
 });
 function scrollSheetTo(el){
-  var sheet=$("#detail-sheet");
-  if($("#detail").classList.contains("on")&&sheet.contains(el)){
-    sheet.scrollTo({top:el.offsetTop-64,behavior:reduced?"auto":"smooth"});
-  }else{
-    el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
-  }
+  var box=el.closest("#msg-pane")||$("#detail-sheet");
+  var head=$(".pane-head,.dbar",box);
+  var top=box.scrollTop+el.getBoundingClientRect().top-box.getBoundingClientRect().top-head.offsetHeight-12;
+  box.scrollTo({top:top,behavior:reduced?"auto":"smooth"});
 }
 document.addEventListener("click",function(e){
-  if(!e.target.closest)return;
+  var slide=e.target.closest("[data-slide]");
+  if(slide){
+    var car=$("[data-carousel]",$("#detail-body"));
+    car.scrollTo({left:car.clientWidth*Number(slide.dataset.slide),behavior:reduced?"auto":"smooth"});
+    return;
+  }
   var jump=e.target.closest("[data-stage-jump]");
   if(jump){
-    var scope=jump.closest("#msg-pane")||$("#detail-body");
-    var target=document.getElementById(jump.getAttribute("data-stage-jump"));
-    /* 同一会话在桌面右栏与详情中 id 相同，优先在当前容器内找 */
-    if(scope){var local=scope.querySelector("#"+jump.getAttribute("data-stage-jump"));if(local)target=local;}
-    if(target)scrollSheetTo(target);
+    var scope=jump.closest("#msg-pane")||$("#detail-sheet"),key=jump.dataset.stageJump;
+    if(key==="top")scope.scrollTop=0;
+    else scrollSheetTo($('[data-stage="'+key+'"]',scope));
     return;
   }
   var st=e.target.closest("[data-scroll-to]");
-  if(st){
-    var el=document.getElementById(st.getAttribute("data-scroll-to"));
-    if(el)scrollSheetTo(el);
-    return;
-  }
-  var dec=e.target.closest("[data-decision]");
-  if(dec){
-    $$("[data-decision]").forEach(function(b){
-      var on=b===dec;
-      b.classList.toggle("sel",on);
-      b.setAttribute("aria-pressed",String(on));
-      var mine=b.querySelector(".mine");
-      if(on&&b.getAttribute("data-decision")==="2"&&!mine){
-        var s=document.createElement("span");s.className="mine";s.textContent="我当时的选择";b.appendChild(s);
-      }
-      if(!on&&mine)mine.remove();
-    });
+  if(st){scrollSheetTo(document.getElementById(st.dataset.scrollTo));return;}
+  if(e.target.closest("[data-accounts]")){visit("me",[],selChat,true);return;}
+  var nav=e.target.closest("[data-nav]");
+  if(nav){
+    var page=nav.dataset.nav;
+    if(page===curPage||nav.classList.contains("brand"))scrollPos[page]=0;
+    if(page===curPage)window.scrollTo(0,0);
+    else visit(page,[],selChat);
     return;
   }
   var metroBtn=e.target.closest("[data-metro]");
@@ -1266,45 +1318,16 @@ document.addEventListener("click",function(e){
     var ms=$("#metro-state"),msrc=$("#metro-src");
     if(ms)ms.textContent=concept?"最初的构想":"最后的落地";
     if(msrc)msrc.textContent=concept?"AI复原":"门店实拍";
-    var ic=$("#metro-img-concept"),ir=$("#metro-img-real");
-    if(ic)ic.style.display=concept?"":"none";
-    if(ir)ir.style.display=concept?"none":"";
-    return;
-  }
-  var exp=e.target.closest("[data-expand]");
-  if(exp){
-    var panel=$('[data-expand-panel="'+exp.getAttribute("data-expand")+'"]');
-    if(panel)panel.style.display=panel.style.display==="none"?"":"none";
-    return;
-  }
-  if(e.target.id==="code-diff"){
-    e.target.style.background="#ffe0e6";
-    e.target.style.borderRadius="4px";
-    e.target.style.padding="0 3px";
     return;
   }
   var t=e.target.closest("[data-open]");
   if(t&&t.getAttribute("data-open"))openDetail(t.getAttribute("data-open"));
 });
 
-/* ===== 底栏导航（保留各页滚动位置） ===== */
-var scrollPos={home:0,market:0,drafts:0,messages:0,me:0}, curPage="home";
-$$(".tabbar button").forEach(function(b){
-  b.addEventListener("click",function(){
-    var p=b.getAttribute("data-nav");
-    if(p===curPage){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});return;}
-    scrollPos[curPage]=window.scrollY;
-    curPage=p;
-    $$(".page").forEach(function(s){s.classList.toggle("on",s.getAttribute("data-page")===p)});
-    $$(".tabbar button").forEach(function(x){x.classList.toggle("on",x===b)});
-    window.scrollTo(0,scrollPos[p]||0);
-  });
-});
-
 renderHome();
 renderMe("featured");
 renderMsgList();
-renderMsgPane();
+initRoutes();
 </script>
 </body>
 </html>
